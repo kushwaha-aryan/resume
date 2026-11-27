@@ -96,6 +96,16 @@
             });
         });
 
+        document.addEventListener('click', function (event) {
+            if (navToggle.getAttribute('aria-expanded') !== 'true') {
+                return;
+            }
+            if (navToggle.contains(event.target) || mobileNav.contains(event.target)) {
+                return;
+            }
+            setMenu(false);
+        });
+
         document.addEventListener('keydown', function (event) {
             if (event.key === 'Escape' && navToggle.getAttribute('aria-expanded') === 'true') {
                 setMenu(false);
